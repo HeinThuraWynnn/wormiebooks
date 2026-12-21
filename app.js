@@ -16,6 +16,7 @@ const icons = {
   search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
   globe: '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
+  eink: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8m-8 4h5"/>',
   moon: '<path d="M20.8 15A9.3 9.3 0 1 1 9 3.2 8 8 0 0 0 20.8 15Z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M4.9 4.9l1.5 1.5M2 12h2m.9 7.1 1.5-1.5M12 20v2m5.6-4.4 1.5 1.5M20 12h2m-4.4-5.6 1.5-1.5"/>',
   right: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
@@ -38,6 +39,10 @@ function icon(name) {
 const translations = {
   home: ['Home', 'ပင်မ'],
   shelf: ['Bookshelf', 'စာအုပ်စင်'],
+  shelfBack: ['Show books on the left', 'ဘယ်ဘက်က စာအုပ်တွေကို ပြပါ'],
+  shelfForward: ['Show books on the right', 'ညာဘက်က စာအုပ်တွေကို ပြပါ'],
+  shelfSlide: ['Slide the shelf to browse. Tap a book to open it.', 'စင်ပေါ်က စာအုပ်တွေကို ဘယ်ညာရွှေ့ကြည့်ပါ။ ဖွင့်ချင်တဲ့အုပ်ကို နှိပ်ပါ။'],
+  shelfPull: ['Pull a book off the shelf or tap to read.', 'စာအုပ်ကို ဆွဲထုတ်ပါ၊ ဒါမှမဟုတ် နှိပ်ပြီး ဖတ်ပါ။'],
   favorites: ['Favorites', 'အကြိုက်ဆုံး'],
   welcome: ['Little stories about friendship, kindness, and the magic of reading.', 'ခင်မင်မှုနဲ့ ကြင်နာမှုအကြောင်း ပုံပြင်လေးတွေကို Wormie နဲ့အတူ ဖတ်ကြမယ်။'],
   start: ['Start Reading', 'စဖတ်မယ်'],
@@ -51,6 +56,7 @@ const translations = {
   language: ['Language', 'ဘာသာစကား'],
   light: ['Light mode', 'နေ့ဘက်ပုံစံ'],
   dark: ['Dark mode', 'ညဘက်ပုံစံ'],
+  eink: ['E-ink mode', 'E-ink ဖတ်ရှုမှုပုံစံ'],
   grid: ['Bookshelf view', 'စာအုပ်စင်ပုံစံ'],
   list: ['List view', 'စာရင်းလိုက်ကြည့်မယ်'],
   preview: ['Preview', 'အမြည်း'],
@@ -70,7 +76,9 @@ const translations = {
   back: ['Back to books', 'စာအုပ်စင်ကို ပြန်သွားမယ်'],
   listen: ['Read this page aloud', 'ဒီစာမျက်နှာကို ဖတ်ပြမယ်'],
   stop: ['Stop reading aloud', 'အသံရပ်မယ်'],
-  unavailable: ['Couldn’t start reading. Check your English voice and tap again.', 'အသံမဖွင့်နိုင်ပါ။ စက်ထဲက အင်္ဂလိပ်အသံကို စစ်ပြီး ထပ်နှိပ်ကြည့်ပါ။'],
+  loadingAudio: ['Loading audio…', 'အသံဖိုင် ဖွင့်နေပါတယ်…'],
+  unsupportedAudio: ['This browser cannot play WebM audio.', 'ဒီဘရောက်ဇာမှာ WebM အသံဖိုင် ဖွင့်လို့မရပါ။'],
+  unavailable: ['Couldn’t play the audio. Check your connection and tap again.', 'အသံဖွင့်လို့မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ပြီး ထပ်နှိပ်ကြည့်ပါ။'],
   textSize: ['Text size', 'စာလုံးအရွယ်'],
   bigger: ['Larger text', 'စာလုံးချဲ့မယ်'],
   smaller: ['Smaller text', 'စာလုံးချုံ့မယ်'],
@@ -186,9 +194,9 @@ function paintShelf() {
   $('#home').hidden = saved;
   $('#shelf-name').textContent = t(saved ? 'saved' : 'stories');
   $('#hint').hidden = layout !== 'grid' || !books.length;
-  $('#hint').textContent = lang === 'my' ? 'စာအုပ်ကို ဆွဲထုတ်ပါ၊ ဒါမှမဟုတ် နှိပ်ပြီး ဖတ်ပါ။' : 'Pull a book off the shelf or tap to read.';
   $('#collection').className = layout;
   $('#collection').innerHTML = books.map(layout === 'grid' ? spine : card).join('');
+  updateShelfControls();
   $('.empty').hidden = !!books.length;
   $('.layout-switch').hidden = !books.length;
   $$('[data-layout]').forEach(el => el.setAttribute('aria-pressed', layout === el.dataset.layout));

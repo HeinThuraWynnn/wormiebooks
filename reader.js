@@ -3,10 +3,12 @@
 const reader = $('#reader');
 const desk = $('#desk');
 const spread = $('#spread');
-const singlePage = matchMedia('(max-width: 750px), (max-aspect-ratio: 9/10)');
+const singlePage = matchMedia('(max-width: 750px) and (orientation: portrait), (max-aspect-ratio: 9/10)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let eink = load('eink', false);
+const skipReaderMotion = () => eink || reducedMotion.matches;
 let book, page, order, turn, pointer, speaking;
-let fontScale = load('size', 100);
+let fontScale = load('reader-size', 80);
 let returnFocus;
 let noticeTimer;
 const frontMatter = ['cover','dedication','copyright'];
@@ -22,11 +24,13 @@ const figures = {
 function standee(index) {
   const x = index % 3 * 50;
   const y = Math.floor(index / 3) * 50;
-  return `<button class="foldout" aria-label="${t('replay')}" title="${t('replay')}" ${reducedMotion.matches ? 'disabled' : ''}>
-    <span class="foot"></span><span class="support"></span>
-    <span class="cutout" style="background-position:${x}% ${y}%"></span>
-    <span class="spark one"></span><span class="spark two"></span>
-  </button>`;
+  return `<div class="foldout-space">
+    <button class="foldout" aria-label="${t('replay')}" title="${t('replay')}" ${skipReaderMotion() ? 'disabled' : ''}>
+      <span class="foot"></span><span class="support"></span>
+      <span class="cutout" style="background-position:${x}% ${y}%"></span>
+      <span class="spark one"></span><span class="spark two"></span>
+    </button>
+  </div>`;
 }
 function renderPage(target) {
   let left, right;
@@ -59,16 +63,27 @@ function renderPage(target) {
 
 function popUp() {
   const popup = $('.foldout');
-  if (!popup || reducedMotion.matches) return;
+  if (!popup || skipReaderMotion()) return;
   popup.classList.remove('rise');
   void popup.offsetWidth;
   popup.classList.add('rise');
 }
-function setPage(next, opening = false) {
+function sizeReadingFrame() {
+  if (reader.hidden) return;
+  const {paddingTop, paddingBottom} = getComputedStyle(desk);
+  const available = desk.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom);
+  if (available <= 0) return;
+  const minimum = singlePage.matches ? 500 : 310;
+  const height = Math.max(minimum, Math.min(available, 640));
+  reader.style.setProperty('--page-height', height + 'px');
+  reader.style.setProperty('--page-fit', Math.min(1, available / height));
+}
+
+function setPage(next) {
   page = next;
+  voice.hidden = !narrationFile();
   spread.innerHTML = renderPage(page);
   spread.dataset.page = typeof page === 'number' ? 'story' : page;
-  desk.scrollTop = 0;
   if (typeof page === 'number' || page === 'end') {
     progress[book.id] = page;
     progress.last = book.id;
@@ -91,11 +106,6 @@ function setPage(next, opening = false) {
       const image = new Image();
       image.src = art(book, scene.key);
     }
-  }
-  if (opening && !reducedMotion.matches) {
-    const leaf = spread.lastElementChild;
-    leaf.animate([{transform:'perspective(1700px) rotateY(-64deg)',opacity:0.25},
-                  {transform:'perspective(1700px) rotateY(0deg)',opacity:1}], {duration:510,easing:'ease-out'});
   }
   popUp();
 }
@@ -149,7 +159,7 @@ function makeSheet(front, back, direction, width, height, mobile) {
 
 function beginTurn(target) {
   stopVoice();
-  if (reducedMotion.matches) { setPage(target); return; }
+  if (skipReaderMotion()) { setPage(target); return; }
   const forward = order.indexOf(target) > order.indexOf(page);
   const mobile = singlePage.matches;
   const direction = forward || mobile ? 1 : -1;
@@ -183,7 +193,7 @@ function beginTurn(target) {
   const shade = document.createElement('div');
   shade.className = 'page-shadow';
   overlay.insertBefore(shade, sheet);
-  turn = {target, overlay, width, position:0, drag(position) {
+  turn = {target, overlay, width: spread.getBoundingClientRect().width / (mobile ? 1 : 2), position:0, drag(position) {
     this.position = Math.max(0,Math.min(1, position));
     const f = mobile && !forward ? 1 - this.position : this.position;
     // On phones the outgoing sheet travels just past the left edge.
@@ -206,6 +216,26 @@ function finishTurn(commit) {
   if (commit) setPage(target);
   else popUp();
 }
+const einkButton = $('#eink');
+function applyEink() {
+  reader.toggleAttribute('data-eink', eink);
+  einkButton.setAttribute('aria-pressed', eink);
+  reader.querySelector('[data-theme]').disabled = eink;
+  const figure = spread.querySelector('.foldout');
+  if (figure) {
+    figure.disabled = skipReaderMotion();
+    if (figure.disabled) figure.classList.remove('rise');
+  }
+}
+einkButton.onclick = () => {
+  eink = !eink;
+  finishTurn(!pointer);
+  pointer = null;
+  applyEink();
+  save('eink', eink);
+};
+applyEink();
+
 function settle(commit = true) {
   if (!turn) return;
   const start = performance.now();
@@ -251,7 +281,7 @@ spread.addEventListener('pointermove', e => {
     pointer.direction = Math.sign(dx);
     const target = order[order.indexOf(page)+pointer.direction];
     if (target === undefined) { pointer = null; return; }
-    if (!reducedMotion.matches) beginTurn(target);
+    if (!skipReaderMotion()) beginTurn(target);
   }
   if (turn) turn.drag(pointer.direction * dx / turn.width);
 });
@@ -281,6 +311,7 @@ spread.addEventListener('lostpointercapture', () => {
 window.addEventListener('resize', () => {
   if (turn) finishTurn(!pointer);
   pointer = null;
+  sizeReadingFrame();
 });
 
 spread.addEventListener('click', e => {
@@ -316,7 +347,7 @@ function setScale(size) {
   $('#scale').textContent = fontScale + '%';
   $('#decrease').disabled = fontScale <= 80;
   $('#increase').disabled = fontScale >= 160;
-  save('size',fontScale);
+  save('reader-size',fontScale);
 }
 bindPopup($('#font-size'),$('#fonts'));
 $('#decrease').onclick = () => setScale(fontScale-10);
@@ -335,71 +366,55 @@ document.addEventListener('fullscreenchange', () => {
   label($('#maximize'), t(full ? 'exitFull' : 'full'));
 });
 
-function notice(text) {
+function notice(key) {
   clearTimeout(noticeTimer);
-  $('#notice').textContent = text;
-  $('#notice').hidden = false;
-  noticeTimer = setTimeout(() => $('#notice').hidden = true, 4000);
+  $('#notice').textContent = key ? t(key) : '';
+  $('#notice').hidden = !key;
+  if (key) noticeTimer = setTimeout(() => notice(), 5000);
 }
+
 const voice = $('#read-aloud');
-voice.hidden = !('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window);
-let startTimer, previousAudioType;
-function preferredVoice() {
-  const rank = v => (/premium/i.test(v.name) ? 40 : /enhanced|natural/i.test(v.name) ? 30 : 0)
-    + (/^en[-_]US$/i.test(v.lang) ? 4 : 0) + (v.default ? 2 : 0);
-  return speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang) && v.localService)
-    .sort((a,b) => rank(b) - rank(a))[0];
+const audioFormat = 'audio/webm; codecs="opus"';
+const supportsNarration = Boolean(document.createElement('audio').canPlayType(audioFormat));
+function narrationFile() {
+  return typeof narration === 'undefined' ? undefined : narration[book.id]?.[page];
 }
-if (!voice.hidden) speechSynthesis.getVoices();
-function stopVoice(cancel = true) {
-  clearTimeout(startTimer);
-  if (speaking) {
-    speaking = null;
-    if (cancel) speechSynthesis.cancel();
-    if (previousAudioType != null) {
-      try { navigator.audioSession.type = previousAudioType; } catch {}
-      previousAudioType = null;
-    }
+
+function stopVoice() {
+  const audio = speaking;
+  speaking = null;
+  if (audio) {
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
   }
+  notice();
   voice.innerHTML = icon('audio');
   label(voice,t('listen'));
 }
+
 voice.onclick = () => {
   if (turn) return;
   if (speaking) { stopVoice(); return; }
-  const text = page === 'cover' ? book.title + '. ' + book.intro.en :
-    (spread.querySelector('.story-card-inner,.doc-card-portrait')?.innerText || '');
-  if (!text.trim()) return notice(t('unavailable'));
-  // Printed line breaks can split a sentence. Let punctuation set the pauses.
-  const utterance = new SpeechSynthesisUtterance(text.trim().replace(/\s+/g, ' '));
-  speaking = utterance;
-  const selected = preferredVoice();
-  if (selected) utterance.voice = selected;
-  utterance.lang = selected?.lang || 'en-US';
-  utterance.rate = .94;
-  utterance.volume = 1;
+  const file = narrationFile();
+  if (!file) return;
+  if (!supportsNarration) return notice('unsupportedAudio');
+
+  const audio = new Audio();
+  speaking = audio;
   const failed = () => {
-    if (speaking === utterance) { stopVoice(); notice(t('unavailable')); }
+    if (speaking !== audio) return;
+    stopVoice();
+    notice('unavailable');
   };
-  utterance.onstart = () => { if (speaking === utterance) clearTimeout(startTimer); };
-  utterance.onend = () => { if (speaking === utterance) stopVoice(false); };
-  utterance.onerror = failed;
+  audio.onended = () => { if (speaking === audio) stopVoice(); };
+  audio.onerror = failed;
+  audio.onplaying = () => { if (speaking === audio) notice(); };
   voice.innerHTML = icon('stop');
   label(voice,t('stop'));
-  // Keep playback inside the tap, including when Safari resumes from background.
-  try {
-    if (navigator.audioSession) {
-      previousAudioType = navigator.audioSession.type;
-      navigator.audioSession.type = 'playback';
-    }
-  } catch {}
-  startTimer = setTimeout(() => {
-    if (!speechSynthesis.speaking) failed();
-  }, 5000);
-  try {
-    if (speechSynthesis.paused) speechSynthesis.resume();
-    speechSynthesis.speak(utterance);
-  } catch { failed(); }
+  notice('loadingAudio');
+  audio.src = 'audio/' + file;
+  audio.play().catch(failed);
 };
 window.addEventListener('pagehide', stopVoice);
 
@@ -412,10 +427,11 @@ function openBook(selected, p) {
     reader.hidden = false;
     $('#leave').focus({preventScroll:true});
   }
+  sizeReadingFrame();
   book = selected;
   order = [...frontMatter, ...book.pages.map((_,i)=> i+1), 'end'];
   $('#reading-title').textContent = book.title;
-  setPage(order.includes(p) ? p : 'cover', true);
+  setPage(order.includes(p) ? p : 'cover');
 }
 function leave() {
   if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});

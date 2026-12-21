@@ -8,13 +8,14 @@
   <meta name="description" content="Read illustrated stories with Wormie, Farshae and Pip. A little collection of English picture books for ages 3 to 7, by Thomaz.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/fonts/fraunces.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="reader.css?v=5">
   <script defer src="library.js?v=4"></script>
-  <script defer src="app.js?v=4"></script>
-  <script defer src="reader.js?v=4"></script>
-  <link rel="stylesheet" href="shelf.css?v=4">
-  <script defer src="shelf.js?v=3"></script>
+  <script defer src="audio/manifest.js"></script>
+  <script defer src="app.js?v=10"></script>
+  <script defer src="reader.js?v=12"></script>
+  <link rel="stylesheet" href="shelf.css?v=5">
+  <script defer src="shelf.js?v=4"></script>
 </head>
 <body>
   <header class="topbar">
@@ -74,7 +75,14 @@
           <button data-layout="list" data-icon="list" data-label="list"></button>
         </div>
       </div>
-      <p id="hint"></p><div id="collection"></div>
+      <div class="shelf-guidance">
+        <p id="hint"></p>
+        <div id="shelf-arrows" hidden>
+          <button class="round" id="shelf-back" data-icon="left" data-label="shelfBack" aria-controls="shelf-track"></button>
+          <button class="round" id="shelf-forward" data-icon="right" data-label="shelfForward" aria-controls="shelf-track"></button>
+        </div>
+      </div>
+      <div id="shelf-window"><div id="shelf-track"><div id="collection"></div></div></div>
       <div class="empty" hidden>
         <span data-icon="heart"></span>
         <h3 data-text="noFavorites"></h3>
@@ -85,6 +93,7 @@
   </main>
   <footer class="wrap">
     <span lang="en">© 2026 Wormie Books</span>
+    <p class="footer-credit">Artfully Crafted by <a href="https://www.wynnsolutionsmyanmar.com" target="_blank" rel="noopener noreferrer"><strong>Wynn Solutions Myanmar</strong></a>.</p>
     <button id="about" data-icon="info" data-text="about"></button>
   </footer>
 
@@ -107,6 +116,7 @@
       <button class="round" data-icon="list" data-label="contents" id="contents"></button>
       <button class="round" id="read-aloud" data-icon="audio" data-label="listen"></button>
       <button class="round" id="font-size" data-label="textSize" aria-controls="fonts" aria-expanded="false">Aa</button>
+      <button class="round" data-icon="eink" data-label="eink" id="eink" aria-pressed="false"></button>
       <button class="round" data-theme></button>
       <button class="round" id="maximize" data-icon="expand" data-label="full"></button>
       <div id="fonts" class="popup" hidden>

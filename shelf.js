@@ -13,6 +13,30 @@ function spine(book) {
 
 let pull, opening;
 const rack = $('#collection');
+const shelfTrack = $('#shelf-track');
+const shelfBack = $('#shelf-back');
+const shelfForward = $('#shelf-forward');
+
+function updateShelfControls() {
+  const max = shelfTrack.scrollWidth - shelfTrack.clientWidth;
+  const sliding = rack.classList.contains('grid') && max > 1;
+  shelfTrack.toggleAttribute('data-slider', sliding);
+  $('#shelf-arrows').hidden = !sliding;
+  shelfBack.disabled = shelfTrack.scrollLeft <= 1;
+  shelfForward.disabled = shelfTrack.scrollLeft >= max - 1;
+  $('#hint').textContent = t(sliding ? 'shelfSlide' : 'shelfPull');
+}
+
+for (const [button, direction] of [[shelfBack,-1], [shelfForward,1]]) {
+  button.onclick = () => shelfTrack.scrollBy({
+    left: direction * shelfTrack.clientWidth * .8,
+    behavior: reducedMotion.matches ? 'instant' : 'smooth',
+  });
+}
+shelfTrack.addEventListener('scroll', updateShelfControls, {passive:true});
+const shelfSize = new ResizeObserver(updateShelfControls);
+shelfSize.observe(shelfTrack);
+shelfSize.observe(rack);
 
 function cancelPull() {
   if (!pull) return;
@@ -23,7 +47,7 @@ function cancelPull() {
 rack.addEventListener('pointerdown', e => {
   const el = e.target.closest('.binding');
   if (!el || e.button || !e.isPrimary || opening) return;
-  pull = {el, x:e.clientX, y:e.clientY, id:e.pointerId};
+  pull = {el, x:e.clientX, y:e.clientY, id:e.pointerId, scrollLeft:shelfTrack.scrollLeft};
   el.setPointerCapture(e.pointerId);
 });
 rack.addEventListener('dragstart', e => {if (pull) e.preventDefault();});
@@ -32,7 +56,14 @@ rack.addEventListener('pointermove', e => {
   const dx = e.clientX-pull.x, dy = e.clientY-pull.y;
   pull.distance = Math.hypot(dx,dy);
   if (pull.distance < 5 && !pull.moved) return;
-  pull.moved = true;
+  if (!pull.moved) {
+    pull.moved = true;
+    pull.sliding = shelfTrack.hasAttribute('data-slider') && Math.abs(dx) > Math.abs(dy);
+  }
+  if (pull.sliding) {
+    if (e.pointerType !== 'touch') shelfTrack.scrollLeft = pull.scrollLeft - dx;
+    return;
+  }
   pull.el.classList.add('dragging');
   const zoom = Math.min(pull.distance/300, .23);
   pull.el.style.transform = `translate(${dx*.8}px,${dy*.8-12}px) scale(${1+zoom}) rotate(${dx*.05}deg)`;
@@ -41,12 +72,12 @@ rack.addEventListener('pointercancel', cancelPull);
 rack.addEventListener('lostpointercapture', cancelPull);
 rack.addEventListener('pointerup', e => {
   if (!pull || pull.id !== e.pointerId) return;
-  const {el,moved,distance} = pull;
+  const {el,moved,distance,sliding} = pull;
   if (moved) {
     // Ignore the synthetic click even when a short drag springs back.
     el.dataset.dragged = 'yes';
     setTimeout(()=>delete el.dataset.dragged,400);
-    if (distance >= 32) lift(el);
+    if (!sliding && distance >= 32) lift(el);
   }
   cancelPull();
 });
