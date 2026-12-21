@@ -40,6 +40,7 @@ const translations = {
   home: ['Home', 'ပင်မ'],
   shelf: ['Bookshelf', 'စာအုပ်စင်'],
   storyGuides: ['Explore the stories', 'ပုံပြင်များအကြောင်း'],
+  storyDetails: ['Story details', 'ပုံပြင်အကြောင်း'],
   shelfBack: ['Show books on the left', 'ဘယ်ဘက်က စာအုပ်တွေကို ပြပါ'],
   shelfForward: ['Show books on the right', 'ညာဘက်က စာအုပ်တွေကို ပြပါ'],
   shelfSlide: ['Slide the shelf to browse. Tap a book to open it.', 'စင်ပေါ်က စာအုပ်တွေကို ဘယ်ညာရွှေ့ကြည့်ပါ။ ဖွင့်ချင်တဲ့အုပ်ကို နှိပ်ပါ။'],
@@ -138,6 +139,12 @@ function translate() {
   $$('[data-text]').forEach(el => {
     el.textContent = t(el.dataset.text);
     if (el.dataset.icon) el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon));
+  });
+  $$('[data-story-guide]').forEach(card => {
+    const {intro} = findBook(card.dataset.storyGuide);
+    const summary = card.querySelector('.story-guide-intro');
+    summary.textContent = intro[lang];
+    summary.lang = intro[lang] === intro.en ? 'en' : lang;
   });
   $$('[data-label]').forEach(el => label(el, t(el.dataset.label)));
   $('#query').placeholder = t('placeholder');
