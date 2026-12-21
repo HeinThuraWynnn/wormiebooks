@@ -1,0 +1,175 @@
+/* The book sits on a cloth-colored surface. Each half has a shaded gutter. */
+#reader {
+  --edge:#d7c6a0;
+  --cloth:#306349;
+  --desk:#e8eddb;
+  --shade:rgba(100,64,9,.14);
+  --paper:#fffdf3;
+  position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse at 50% 30%,var(--page),transparent 85%),var(--desk);
+  overflow:hidden;
+}
+[data-mode=dark] #reader {
+  --page:#172e24;--desk:#0b1711;--paper:#26382d;--edge:#4c5640;--cloth:#162b20;--shade:#0003;
+}
+.reader-bar,.turn {display:flex;align-items:center;gap:12px;flex:none;position:relative;z-index:5}
+.reader-bar {background:var(--page);padding:calc(12px + env(safe-area-inset-top)) 3vw 12px;border-bottom:1px solid var(--rule)}
+#reading-title {flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(19px,1.7vw,27px);letter-spacing:-.02em}
+#leave {background:var(--pale);color:var(--green);margin-right:6px}
+#font-size {font-size:21px;font-family:var(--heading)}
+#fonts {display:flex;align-items:center;gap:14px;right:4vw}
+#fonts button {background:var(--soft)}
+.turn {padding:14px 15px calc(21px + env(safe-area-inset-bottom));justify-content:center;gap:20px}
+.turn button {background:#306f45;box-shadow:0 3px #1b4d2b;color:white;width:48px;height:48px}
+.turn button:not(:disabled):hover {background:#215934;transform:translateY(-2px)}
+.turn button:not(:disabled):active {transform:translateY(2px)}
+.turn button .icon {stroke-width:2.5}
+#counter {font-weight:800;font-size:16px;min-width:7em;text-align:center}
+#progress {width:clamp(150px,28vw,420px);height:28px;margin:0;appearance:none;background:transparent;cursor:pointer;accent-color:var(--green)}
+#progress::-webkit-slider-runnable-track {height:7px;border-radius:10px;background:linear-gradient(to right,var(--green) var(--percent),var(--shade) var(--percent))}
+#progress::-moz-range-track {height:7px;border-radius:10px;background:linear-gradient(to right,var(--green) var(--percent),var(--shade) var(--percent))}
+#progress::-webkit-slider-thumb {appearance:none;background:var(--green);height:18px;width:18px;border-radius:50%;margin-top:-6px;border:2px solid var(--paper);box-shadow:0 1px 6px #23181140}
+#progress::-moz-range-thumb {background:var(--green);height:16px;width:16px;border-radius:50%;border:2px solid var(--paper)}
+#desk {min-height:0;flex:auto;display:flex;overflow-y:auto;overflow-x:hidden;padding:32px 0 38px;overscroll-behavior:contain}
+.spread {
+  --gutter:clamp(18px,2.3vw,40px);
+  --type:clamp(21px,1.92vw,31px);
+  position:relative;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  flex:none;width:min(90vw,1220px,calc(200dvh - 430px));min-width:min(90vw,790px);
+  min-height:min(45vw,610px,calc(100dvh - 225px));border-radius:16px;isolation:isolate;
+  background:var(--paper);user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom;
+  box-shadow:0 2px var(--edge),0 4px var(--paper),0 5px var(--edge),0 8px var(--paper),0 10px var(--edge),
+    0 5px 0 8px var(--cloth),0 10px 0 7px #17412c,0 30px 55px #372c122d,0 7px 24px #382a1d26;
+}
+.leaf {position:relative;min-width:0;background:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:var(--gutter);text-align:center}
+.leaf.left {border-radius:16px 2% 2% 16px;background-image:linear-gradient(90deg,transparent 86%,var(--shade) 99.5%,#5338083d)}
+.leaf.right {border-radius:2% 16px 16px 2%;transform-origin:left center;background-image:linear-gradient(90deg,#45270633,var(--shade) .5%,transparent 14%);padding:36px calc(var(--gutter) * 1.12) 52px}
+.leaf img {display:block;pointer-events:none}
+figure {margin:0;width:100%}
+.picture {width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:12px;box-shadow:0 5px 12px #251b0b20}
+figcaption {display:flex;align-items:center;justify-content:center;gap:12px;margin-top:23px;font:700 clamp(17px,1.48vw,23px)/1.25 var(--heading);color:var(--green);font-variation-settings:"SOFT" 95}
+figcaption:before,figcaption:after,.folio:before,.folio:after {content:"";width:1.8em;height:1px;background:var(--edge)}
+.folio {position:absolute;bottom:14px;color:var(--muted);font:600 15px var(--heading);gap:.8em}
+.cover {width:auto;max-width:95%;max-height:clamp(300px,100dvh - 300px,545px);aspect-ratio:3/4;border-radius:6px 15px 15px 6px;box-shadow:0 1px var(--edge),2px 3px var(--paper),3px 4px var(--edge),4px 5px var(--paper),5px 7px var(--edge),5px 16px 28px #20150038}
+.story-card-inner,.introduction,.doc-card-portrait {width:100%;text-wrap:balance;line-height:1.45;font-size:calc(var(--scale) * var(--type));overflow-wrap:anywhere}
+.story-card-inner {font-family:var(--heading);font-weight:500;letter-spacing:-.015em;font-variation-settings:"SOFT" 78}
+.story-card-inner p+p {margin-top:.36em}
+.dialogue,.whisper {color:var(--green);font-weight:660}
+.whisper {font-style:italic}
+.narrative {color:var(--ink);font-weight:500}
+.sound-fx {color:#c65d16;font-weight:850;font-size:1.2em}
+[data-mode=dark] .sound-fx {color:#ffb668}
+.introduction,.doc-card-portrait {font-size:calc(var(--scale) * clamp(16px,1.33vw,21px));display:flex;align-items:center;flex-direction:column;gap:16px}
+.introduction h2,.doc-title {font-size:1.9em}
+.introduction .tagline {font-size:.82em;color:var(--muted);font-style:italic}
+.actions {display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:10px 0}
+.actions .heart {position:static;background:var(--soft);height:49px;width:49px}
+.actions .primary {font-size:17px;min-height:49px;padding:0 23px}
+.restart {font-weight:800;color:var(--green);font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.doc-divider {width:54px;border-top:2px solid var(--edge)}
+.doc-card-portrait .cover-series,.doc-subtitle,.doc-meta {color:var(--muted);font-size:.9em}
+.dedication-card {display:grid;gap:8px;font-family:var(--heading);font-weight:500}
+.dedication-to {font-size:1.12em;font-weight:700;color:var(--green)}
+.dedication-quote {font-style:italic}
+.doc-meta p+p {margin-top:.5em}
+
+/* A folded brace and a shadow sit at the base of each hinged paper figure. */
+.foldout {display:block;position:relative;width:clamp(115px,min(14vw,20dvh),205px);aspect-ratio:1;margin:0 auto 24px;perspective:580px;flex:none;isolation:isolate;border-radius:20%}
+.foldout span {position:absolute;display:block;pointer-events:none}
+.cutout {inset:0;transform-origin:50% 95%;background:url(assets/characters.webp) left top / 300% 300%;filter:drop-shadow(2px 5px 2px #3822001c);transform:rotateX(-7deg)}
+.foot {background:#49351642;bottom:-.5%;left:9%;width:82%;height:11%;border-radius:50%;filter:blur(5px)}
+.support {background:linear-gradient(164deg,#ddb982 30%,#f7e5be 31%,#fffbe8 95%);border:1px solid #c2a474;left:26%;bottom:2%;width:48%;height:26%;transform-origin:bottom;transform:rotateX(63deg) skewX(-8deg)}
+.spark {background:#f8b22d;clip-path:polygon(50% 0,64% 34%,100% 50%,64% 66%,50% 100%,36% 66%,0 50%,36% 34%)}
+.one {left:-8%;top:25%;height:19%;width:15%;transform:rotate(-10deg)}
+.two {right:-8%;top:44%;height:14%;width:11%;transform:rotate(12deg)}
+.foldout:hover .cutout {filter:drop-shadow(2px 6px 4px #38220030)}
+.rise .cutout {animation:stand-up 890ms 75ms both}
+.rise .support {animation:brace 820ms 75ms both}
+.rise .foot {animation:cast 820ms 75ms both}
+.rise .spark {animation:twinkle 550ms 460ms both}
+.rise .two {animation-delay:540ms}
+@keyframes stand-up {
+  0% {transform:rotateX(89.9deg);filter:drop-shadow(0 0 transparent)}
+  40% {transform:rotateX(-34deg);filter:drop-shadow(4px 16px 6px #38220026)}
+  63% {transform:rotateX(12deg)}
+  83% {transform:rotateX(-14deg)}
+  100% {transform:rotateX(-7deg)}
+}
+@keyframes brace {0%{transform:rotateX(90deg)}45%{transform:rotateX(43deg)}74%{transform:rotateX(70deg)}}
+@keyframes cast {0%{transform:scale(.42);opacity:.4}45%{transform:scale(1.18)}}
+@keyframes twinkle {0%{scale:0;rotate:-80deg}65%{scale:1.45}100%{scale:1;rotate:0deg}}
+@media(prefers-reduced-motion:reduce) {.foldout {cursor:default;opacity:1}}
+
+/* The temporary scene is inert. Only the settled page is read by screen readers. */
+.turning>.leaf {visibility:hidden}
+.motion,.sheet,.motion>.spread {position:absolute;inset:0;pointer-events:none}
+.motion {background:var(--paper);border-radius:inherit}
+.motion .spread {margin:0;width:100%;min-width:0;min-height:0;box-shadow:none}
+.motion .still {position:absolute;width:50%;top:0;bottom:0}
+.still.left {left:0}
+.still.right {right:0}
+.motion * {animation:none!important}
+.motion .cutout {transform:rotateX(calc(90deg * var(--fold)));opacity:calc(1 - var(--fold) * var(--fold))}
+.motion .foot,.motion .spark,.motion .support {opacity:calc(1 - var(--fold))}
+.motion>.spread .foldout {visibility:hidden}
+.page-shadow {position:absolute;left:32%;top:0;bottom:0;width:36%;background:linear-gradient(90deg,transparent,#4b2b11,transparent);clip-path:inset(0);pointer-events:none}
+.sheet {transform-style:preserve-3d;perspective-origin:50% 50%}
+.strip {position:absolute;top:0;bottom:0;transform-style:preserve-3d;will-change:transform}
+.face {position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper)}
+.face:after {content:"";position:absolute;inset:0;background:linear-gradient(var(--across),rgb(66 39 7 / var(--from)),rgb(66 39 7 / var(--to)))}
+.face.rear:after {transform:scaleX(-1)}
+.face.rear {transform:rotateY(180deg)}
+.face .leaf,.face .spread {position:absolute;top:0}
+.face .spread .leaf {position:relative}
+#chapters {padding-top:0}
+#chapters .dialog-bar {position:sticky;top:0;background:var(--paper);padding-block:20px 12px;margin:0}
+#chapter-list button {text-align:left;justify-content:start;width:100%;padding:10px 14px;border-radius:14px;gap:16px}
+#chapter-list button:hover {background:var(--soft)}
+#chapter-list button[aria-current] {color:var(--green);font-weight:850;background:var(--pale)}
+#chapter-list span {width:1.7em;text-align:center;color:var(--green);font-weight:800}
+#notice {position:absolute;bottom:100px;left:50%;transform:translateX(-50%);text-align:center;background:var(--ink);color:var(--page);padding:10px 18px;border-radius:18px;z-index:10}
+@media(max-height:720px) and (min-width:751px) {
+  .spread {--type:clamp(18px,1.7vw,23px)}
+  .foldout {width:112px;margin-bottom:12px}
+  .reader-bar,.turn {padding-block:8px}
+  .turn button {width:41px;height:41px}
+  .leaf.right {padding-block:22px 40px}
+  #desk {padding-block:22px 28px}
+}
+@media(max-width:750px),(max-aspect-ratio:9/10) {
+  .reader-bar {justify-content:space-between;gap:4px;padding:calc(8px + env(safe-area-inset-top)) 4.5vw 8px}
+  #reading-title {position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+  #leave {margin-right:auto}
+  #desk {padding:18px 0 27px}
+  .spread {
+    --type:clamp(19px,4.9vw,25px);--gutter:clamp(12px,3.5vw,25px);
+    width:min(91vw,590px,74dvh);min-width:min(91vw,330px);min-height:0;grid-template-columns:100%;grid-template-rows:auto 1fr;
+    border-radius:12px;box-shadow:0 2px var(--edge),0 4px var(--paper),0 6px var(--edge),0 3px 0 5px var(--cloth),0 6px 0 5px #18482d,0 13px 18px #372c122d;
+  }
+  .leaf.left,.leaf.right {background-image:linear-gradient(90deg,var(--shade),transparent 4%);padding:var(--gutter)}
+  .leaf.left {border-radius:12px 12px 0 0;padding-bottom:0}
+  .leaf.right {border-radius:0 0 12px 12px;padding:18px calc(var(--gutter) + 4px) 24px}
+  .cover {max-height:min(35dvh,320px)}
+  .picture {border-radius:7px}
+  figcaption {margin-top:13px;font-size:17px}
+  .folio {display:none}
+  .foldout {width:clamp(78px,12dvh,120px);margin-bottom:12px}
+  .story-card-inner p+p {margin-top:.25em}
+  .introduction,.doc-card-portrait {gap:12px}
+  .introduction h2,.doc-title {font-size:1.55em}
+  .actions {margin-block:5px}
+  .turn {gap:12px;padding:9px 4vw calc(14px + env(safe-area-inset-bottom))}
+  .turn .round {width:42px;height:42px}
+  #progress {flex:1;min-width:0}
+  #counter {font-size:14px;min-width:0}
+  .sheet {perspective-origin:0% 50%}
+  .page-shadow {left:-18%}
+}
+@media(max-height:530px) and (orientation:landscape) {
+  .reader-bar,.turn {padding-block:4px}
+  .reader-bar .round,.turn .round {width:35px;height:35px}
+  .foldout {width:75px;margin-bottom:10px}
+  .spread {--type:17px;--gutter:13px}
+  .leaf.right {padding-block:19px 27px}
+  .folio {bottom:6px}
+}

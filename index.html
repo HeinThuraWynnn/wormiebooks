@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffdf6">
+  <title>Wormie &amp; Friends Adventures</title>
+  <meta name="description" content="Read illustrated stories with Wormie, Farshae and Pip. A little collection of English picture books for ages 3 to 7, by Thomaz.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/fonts/fraunces.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="library.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#home" aria-label="Wormie home">
+        <span class="mascot"><img src="assets/wormie.webp" alt="" width="320" height="180"></span>Wormie
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" data-icon="home"><span data-text="home"></span></a>
+        <a href="#books" data-icon="books"><span data-text="shelf"></span></a>
+        <a href="#favorites" data-icon="heart"><span data-text="favorites"></span></a>
+      </nav>
+      <div class="tools">
+        <button class="round" id="find" data-icon="search" data-label="search"></button>
+        <span class="rule"></span>
+        <div class="language">
+          <button id="language" data-label="language" aria-expanded="false" aria-controls="languages" data-icon="globe">
+            <span id="lang-code">EN</span><span data-icon="down"></span>
+          </button>
+          <div id="languages" class="popup" hidden>
+            <button lang="en" data-lang="en">English</button>
+            <button lang="my" data-lang="my">မြန်မာ</button>
+          </div>
+        </div>
+        <button class="round theme" data-theme></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="series">
+      <img class="scene" src="assets/meadow.webp" width="2172" height="724" fetchpriority="high" alt="Wormie, Pip and Farshae share a story under an oak tree.">
+      <div class="wrap">
+        <div class="invitation">
+          <h1 id="series" lang="en">Wormie &amp; Friends<br><span>Adventures<svg class="rays" viewBox="0 0 56 55" aria-hidden="true"><path d="M5 24Q12 -3 19 3T5 24M16 32Q47 7 49 17T16 32M20 41Q52 39 52 48T20 41" fill="currentColor"/></svg></span></h1>
+          <p data-text="welcome"></p>
+          <a class="primary" id="start" data-icon="book" href="#read/01/1"><span></span><span data-icon="right"></span></a>
+        </div>
+      </div>
+      <svg class="wave" preserveAspectRatio="none" viewBox="0 0 1440 32" aria-hidden="true">
+        <path d="M0 8Q84 25 183 15T411 17T612 14T858 17T1100 15T1322 15Q1380 24 1440 9V32H0Z"/>
+      </svg>
+    </section>
+
+    <section class="wrap shelf" id="books" aria-labelledby="shelf-name">
+      <div class="shelf-bar">
+        <h2><img src="assets/books.svg" alt="" width="50" height="48"><span id="shelf-name"></span></h2>
+        <div class="layout-switch">
+          <button data-layout="grid" data-icon="grid" data-label="grid"></button>
+          <button data-layout="list" data-icon="list" data-label="list"></button>
+        </div>
+      </div>
+      <div id="collection"></div>
+      <div class="empty" hidden>
+        <span data-icon="heart"></span>
+        <h3 data-text="noFavorites"></h3>
+        <p data-text="saveHint"></p>
+        <a class="primary" href="#books" data-icon="books" data-text="browse"></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span lang="en">© 2026 Wormie Books</span>
+    <button id="about" data-icon="info" data-text="about"></button>
+  </footer>
+
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <div class="dialog-bar"><h2 id="search-title" data-text="search"></h2><button class="round" data-close data-icon="close" data-label="close"></button></div>
+    <label class="searchbox" data-icon="search"><input type="search" id="query" autocomplete="off" autofocus></label>
+    <div id="results" aria-live="polite"></div>
+  </dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-bar"><h2 id="about-title" data-text="about"></h2><button class="round" data-close data-icon="close" data-label="close"></button></div>
+    <img class="about-picture" src="assets/meadow.webp" alt="" loading="lazy">
+    <p data-text="aboutBody"></p><p data-text="storage"></p>
+    <p lang="en" class="signature">For my dearest son — Noah<br>With all my love, Thomaz</p>
+  </dialog>
+
+  <section id="reader" hidden aria-labelledby="reading-title">
+    <header class="reader-bar">
+      <button id="leave" data-label="back" data-icon="left" class="round"></button>
+      <h2 id="reading-title" lang="en"></h2>
+      <button class="round" data-icon="list" data-label="contents" id="contents"></button>
+      <button class="round" id="read-aloud" data-icon="audio" data-label="listen"></button>
+      <button class="round" id="font-size" data-label="textSize" aria-controls="fonts" aria-expanded="false">Aa</button>
+      <button class="round" data-theme></button>
+      <button class="round" id="maximize" data-icon="expand" data-label="full"></button>
+      <div id="fonts" class="popup" hidden>
+        <button id="decrease" class="round" data-label="smaller">A−</button>
+        <output id="scale"></output>
+        <button id="increase" class="round" data-label="bigger">A+</button>
+      </div>
+    </header>
+    <div id="desk">
+      <article class="spread" id="spread" lang="en" aria-live="polite" aria-atomic="true"></article>
+    </div>
+    <div class="turn">
+      <button class="round" id="previous" data-icon="left" data-label="previous"></button>
+      <span id="counter" aria-live="polite"></span>
+      <input type="range" id="progress" min="0" value="0" data-label="jump">
+      <button class="round" id="next" data-icon="right" data-label="next"></button>
+    </div>
+    <dialog id="chapters" aria-labelledby="chapters-title">
+      <div class="dialog-bar"><h2 id="chapters-title" data-text="contents"></h2><button class="round" data-close data-icon="close" data-label="close"></button></div>
+      <div id="chapter-list"></div>
+    </dialog>
+    <div role="status" id="notice" hidden></div>
+  </section>
+  <noscript>Enable JavaScript to choose a story and turn its pages.</noscript>
+</body>
+</html>
