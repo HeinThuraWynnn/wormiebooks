@@ -72,7 +72,7 @@ function lift(el) {
   stage.setAttribute('aria-label',selected.title);
   stage.innerHTML = `<button class="hardback" aria-label="${readingLabel(selected)}"><div class="boards">
     <img src="${art(selected,'cover')}" alt="">
-    <strong>${html(selected.title)}</strong></div></button>${heartButton(selected)}<span class="open-hint">${lang === 'my' ? 'အဖုံးကို နှိပ်ပြီး ဖတ်ပါ' : 'Tap the cover to read'}</span><button class="dismiss round" aria-label="${t('close')}">${icon('close')}</button>`;
+    <strong>${html(selected.title)}</strong></div></button>${heartButton(selected)}<span class="open-hint">${lang === 'my' ? 'အဖုံးကို နှိပ်ပြီး ဖတ်ပါ' : 'Tap the cover to read'}</span>${downloads(selected)}<button class="dismiss round" aria-label="${t('close')}">${icon('close')}</button>`;
   document.body.append(stage);
   stage.showModal();
   opening = stage;
@@ -92,7 +92,7 @@ function lift(el) {
     window.removeEventListener('hashchange',cleanup);
   };
   stage.oncancel = cleanup;
-  stage.onclick = e => { if (!block.contains(e.target) && !e.target.closest('[data-heart]')) cleanup(); };
+  stage.onclick = e => { if (!block.contains(e.target) && !e.target.closest('[data-heart], .downloads')) cleanup(); };
   window.addEventListener('hashchange',cleanup);
   if (!reducedMotion.matches) block.animate([
     {transform:`translate(${x}px,${y}px) rotateY(-80deg) scale(${scale})`},

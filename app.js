@@ -144,6 +144,12 @@ function heartButton(book) {
 function badge(book) {
   return `<span class="badge">${bookNumber(book)}${book.preview ? ' · ' + t('preview') : ''}</span>`;
 }
+function downloads(book) {
+  const label = lang === 'my' ? 'ဒေါင်းလုဒ်' : 'Download';
+  return `<div class="downloads"><span>${label}</span>${['epub','azw3'].map(ext =>
+    `<a download href="downloads/Wormie-${book.id}.${ext}" aria-label="${label} ${html(book.title)} (${ext.toUpperCase()})">${ext.toUpperCase()}</a>`
+  ).join('')}</div>`;
+}
 function card(book) {
   const position = progress[book.id];
   const words = book.pages.reduce((sum,p) => sum + p.content.replace(/<[^>]+>/g, '').trim().split(/\s+/).length, 0);
@@ -165,6 +171,7 @@ function card(book) {
         <a class="read-link" href="${readingLink(book)}">${position ? readingLabel(book) : t('read')}${icon('right')}</a>
         ${position ? `<small>${atEnd(book) ? icon('check') + t('finished') : t('page') + ' ' + num(position)}</small>` : ''}
       </div>
+      ${downloads(book)}
     </div>
   </article>`;
 }
