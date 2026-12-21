@@ -4,15 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fffdf6">
-  <title>Wormie &amp; Friends Adventures</title>
-  <meta name="description" content="Read illustrated stories with Wormie, Farshae and Pip. A little collection of English picture books for ages 3 to 7, by Thomaz.">
+  <title>Wormie &amp; Friends Adventures | Picture Books for Ages 3–7</title>
+  <meta name="description" content="Read illustrated English picture books for ages 3–7 with Wormie, Farshae and Pip. Share stories about friendship and kindness, or listen to them read aloud.">
+  <link rel="canonical" href="https://wormiebooks.wynnsolutionsmyanmar.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wormie &amp; Friends Adventures">
+  <meta property="og:title" content="Wormie &amp; Friends Adventures | Picture Books for Ages 3–7">
+  <meta property="og:description" content="Read illustrated English picture books for ages 3–7 with Wormie, Farshae and Pip. Share stories about friendship and kindness, or listen to them read aloud.">
+  <meta property="og:url" content="https://wormiebooks.wynnsolutionsmyanmar.com/">
+  <meta property="og:image" content="https://wormiebooks.wynnsolutionsmyanmar.com/assets/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="400">
+  <meta property="og:image:alt" content="Wormie, Pip and Farshae share a story under an oak tree.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Wormie & Friends Adventures", "url": "https://wormiebooks.wynnsolutionsmyanmar.com/", "description": "Read illustrated English picture books for ages 3–7 with Wormie, Farshae and Pip. Share stories about friendship and kindness, or listen to them read aloud.", "inLanguage": "en"}</script>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/fonts/fraunces.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <link rel="stylesheet" href="reader.css?v=5">
   <script defer src="library.js?v=5"></script>
   <script defer src="audio/manifest.js"></script>
-  <script defer src="app.js?v=10"></script>
+  <script defer src="app.js?v=11"></script>
   <script defer src="reader.js?v=12"></script>
   <link rel="stylesheet" href="shelf.css?v=5">
   <script defer src="shelf.js?v=4"></script>
@@ -31,9 +44,9 @@
         </svg></span>Wormie
       </a>
       <nav id="navigation" aria-label="Main">
-        <a href="#home" data-icon="home"><span data-text="home"></span></a>
-        <a href="#books" data-icon="books"><span data-text="shelf"></span></a>
-        <a href="#favorites" data-icon="heart"><span data-text="favorites"></span></a>
+        <a href="#home" data-icon="home"><span data-text="home">Home</span></a>
+        <a href="#books" data-icon="books"><span data-text="shelf">Bookshelf</span></a>
+        <a href="#favorites" data-icon="heart"><span data-text="favorites">Favorites</span></a>
       </nav>
       <div class="tools">
         <button class="round" id="find" data-icon="search" data-label="search"></button>
@@ -58,8 +71,8 @@
       <div class="wrap">
         <div class="invitation">
           <h1 id="series" lang="en">Wormie &amp; Friends<br><span>Adventures<svg class="rays" viewBox="0 0 56 55" aria-hidden="true"><path d="M5 24Q12 -3 19 3T5 24M16 32Q47 7 49 17T16 32M20 41Q52 39 52 48T20 41" fill="currentColor"/></svg></span></h1>
-          <p data-text="welcome"></p>
-          <a class="primary" id="start" data-icon="book" href="#read/01/1"><span></span><span data-icon="right"></span></a>
+          <p data-text="welcome">Little stories about friendship, kindness, and the magic of reading.</p>
+          <a class="primary" id="start" data-icon="book" href="#read/01/1"><span>Start reading</span><span data-icon="right"></span></a>
         </div>
       </div>
       <svg class="wave" preserveAspectRatio="none" viewBox="0 0 1440 32" aria-hidden="true">
@@ -69,7 +82,7 @@
 
     <section class="wrap shelf" id="books" aria-labelledby="shelf-name">
       <div class="shelf-bar">
-        <h2><img src="assets/books.svg" alt="" width="50" height="48"><span id="shelf-name"></span></h2>
+        <h2><img src="assets/books.svg" alt="" width="50" height="48"><span id="shelf-name">Illustrated stories</span></h2>
         <div class="layout-switch">
           <button data-layout="grid" data-icon="books" data-label="grid"></button>
           <button data-layout="list" data-icon="list" data-label="list"></button>
@@ -89,6 +102,15 @@
         <p data-text="saveHint"></p>
         <a class="primary" href="#books" data-icon="books" data-text="browse"></a>
       </div>
+    </section>
+    <section class="wrap story-guides" id="story-guides" aria-labelledby="story-guides-title">
+      <h2 id="story-guides-title" data-text="storyGuides">Explore the stories</h2>
+      <ul>
+        <li><a lang="en" href="books/01/">Wormie and the Moon That Lost Its Light</a></li>
+        <li><a lang="en" href="books/02/">Wormie and the Secret City of Nuts</a></li>
+        <li><a lang="en" href="books/03/">Wormie and the Littlest Bell</a></li>
+        <li><a lang="en" href="books/04/">Wormie and the Christmas Squeeze</a></li>
+      </ul>
     </section>
   </main>
   <footer class="wrap">
@@ -140,6 +162,6 @@
     </dialog>
     <div role="status" id="notice" hidden></div>
   </section>
-  <noscript>Enable JavaScript to choose a story and turn its pages.</noscript>
+  <noscript>Enable JavaScript to use the interactive reader. Book summaries and excerpts are available in the story guides.</noscript>
 </body>
 </html>

@@ -39,6 +39,7 @@ function icon(name) {
 const translations = {
   home: ['Home', 'ပင်မ'],
   shelf: ['Bookshelf', 'စာအုပ်စင်'],
+  storyGuides: ['Explore the stories', 'ပုံပြင်များအကြောင်း'],
   shelfBack: ['Show books on the left', 'ဘယ်ဘက်က စာအုပ်တွေကို ပြပါ'],
   shelfForward: ['Show books on the right', 'ညာဘက်က စာအုပ်တွေကို ပြပါ'],
   shelfSlide: ['Slide the shelf to browse. Tap a book to open it.', 'စင်ပေါ်က စာအုပ်တွေကို ဘယ်ညာရွှေ့ကြည့်ပါ။ ဖွင့်ချင်တဲ့အုပ်ကို နှိပ်ပါ။'],
@@ -192,6 +193,8 @@ function paintShelf() {
   $('#start').href = readingLink(current);
   $('#start span').textContent = readingLabel(current);
   $('#home').hidden = saved;
+  const guides = $('#story-guides');
+  if (guides) guides.hidden = saved;
   $('#shelf-name').textContent = t(saved ? 'saved' : 'stories');
   $('#hint').hidden = layout !== 'grid' || !books.length;
   $('#collection').className = layout;
