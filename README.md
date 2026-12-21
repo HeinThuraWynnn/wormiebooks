@@ -15,7 +15,7 @@ Wormie brings four books and 80 illustrated scenes into a single reading experie
 | [Wormie and the Moon That Lost Its Light](https://wormiebooks.wynnsolutionsmyanmar.com/#read/01/cover) | Full |
 | [Wormie and the Secret City of Nuts](https://wormiebooks.wynnsolutionsmyanmar.com/#read/02/cover) | Full |
 | [Wormie and the Littlest Bell](https://wormiebooks.wynnsolutionsmyanmar.com/#read/03/cover) | Preview |
-| [Wormie and the Christmas Squeeze](https://wormiebooks.wynnsolutionsmyanmar.com/#read/04/cover) | Full |
+| [Wormie and the Christmas Squeeze](https://wormiebooks.wynnsolutionsmyanmar.com/#read/04/cover) | Full edition (20 story pages) |
 
 ## Architecture
 
