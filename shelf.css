@@ -1,0 +1,80 @@
+/* Keep the bookcase in reach below the illustration. */
+.hero .wrap {height:clamp(285px,29vw,490px)}
+.hero .scene {object-fit:cover;object-position:50% 41%}
+.invitation {padding-bottom:0}
+.invitation h1 {font-size:clamp(36px,4.1vw,65px)}
+.invitation p {font-size:17px;margin:10px 0 15px}
+.invitation .primary {font-size:16px;min-height:43px}
+.shelf {padding-top:22px}
+.shelf-bar {margin-bottom:12px}
+#hint {color:var(--muted);font-size:16px}
+#collection.grid {
+  --size:clamp(11px,1.25vw,18px);
+  position:relative;display:flex;justify-content:center;align-items:flex-end;
+  padding:3.7em 0 0;gap:.26em;font-size:var(--size);isolation:isolate;
+  margin:0 auto 2em;max-width:46em;
+  background:radial-gradient(ellipse 48% 54% at 50% 100%,#94724625,transparent);
+}
+#collection.grid:empty {display:none}
+.grid:after,.grid:before {content:'';position:absolute;z-index:-1}
+.grid:after {
+  width:100%;height:1.15em;top:100%;border-radius:3px 3px 6px 6px;
+  background:linear-gradient(#fff2bf77,transparent 24%,#86461b44 87%,#80431e99),
+  repeating-linear-gradient(178deg,#d89b56,#eab774 5px,#dea664 9px);
+  box-shadow:0 1.1em 1.35em -.6em #482c144f,0 .22em .3em #482c1426;
+}
+.grid:before {width:100%;bottom:0;height:1.35em;background:linear-gradient(#bd844b,#efc28c);clip-path:polygon(3% 0,97% 0,100% 100%,0 100%)}
+.volume.card {
+  --cloth:#285a8b;--deep:#102d54;
+  width:5.5em;height:17.7em;border:0;border-radius:.4em;background:none;box-shadow:none;
+  transform-origin:bottom center;display:block;
+}
+.volume[data-volume="02"] {--cloth:#be5737;--deep:#7f291c;height:20em;width:5.9em}
+.volume[data-volume="03"] {--cloth:#286d63;--deep:#0b413d;height:16.8em;width:5.7em}
+.volume:last-child:not(:first-child) {transform:rotate(-14deg);transform-origin:left bottom;margin-left:4.1em}
+.volume.card:hover,.volume:focus-within,.volume:has(.dragging) {z-index:2}
+.binding {
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  width:100%;height:100%;border-radius:.36em .36em .16em .16em;
+  padding:1.12em .35em .95em;color:#fff7dd;touch-action:none;user-select:none;
+  -webkit-touch-callout:none;cursor:grab;background:
+    linear-gradient(90deg,#0005,transparent 7%,#fff2 24%,transparent 64%,#0003 93%,#fff2),
+    linear-gradient(var(--cloth),var(--deep));
+  box-shadow:inset 0 2px #fff5,inset 0 -3px #0003,0 -3px var(--deep),.32em .15em .45em #28150240;
+}
+.binding:before {content:'';position:absolute;inset:.46em 0;border-block:3px double #f2cb80cc}
+.binding .number,.binding small {color:#ffe0a6;font-size:.76em;font-weight:900}
+.binding strong {writing-mode:vertical-rl;font:750 1.42em/1.12 var(--heading);text-align:center;text-wrap:balance;letter-spacing:-.02em;flex:1;margin:.35em 0}
+.binding img {width:2.8em;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid #ffe5a5;pointer-events:none}
+.volume .heart {top:-2.95em;left:50%;translate:-50%;width:2.25em;height:2.25em;font-size:1em}
+.binding.dragging {transition:none;cursor:grabbing}
+@media(hover:hover){.binding:hover:not(.dragging){transform:translateY(-.8em) scale(1.035)}}
+.opening[open] {position:fixed;inset:0;width:100%;height:100%;max-height:none;max-width:none;margin:0;display:grid;place-items:center;background:none;border:0;overflow:hidden;perspective:1400px;cursor:pointer}
+.opening::backdrop {background:#121420b5;animation:dim .5s both}
+@keyframes dim {from{background:#12142000;backdrop-filter:none}}
+.hardback {display:block;position:relative;width:min(68vw,48dvh,410px);aspect-ratio:3/4;transform-style:preserve-3d;background:repeating-linear-gradient(90deg,#fff9e7,#fff9e7 3px,#ddcdab 4px);border-radius:5px 15px 15px 5px;box-shadow:7px 7px #ad9762,0 26px 65px #0007}
+.boards {display:block;position:absolute;inset:0;transform-origin:left;backface-visibility:hidden;border-radius:inherit;overflow:hidden}
+.boards img {width:100%;height:100%}
+.boards strong {position:absolute;inset:auto 0 0;padding:22% 6% 9%;background:linear-gradient(transparent,#10182bf5 64%);font:800 min(5.4vw,4.4dvh,37px)/1.1 var(--heading);color:#fff4cd;text-align:center;text-wrap:balance}
+.boards:after {content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0005,transparent 3%,#0003 4%,transparent 6%)}
+@media(max-width:760px){
+ .hero .wrap {height:auto;padding:18px 0 0;justify-content:start;text-align:left;min-height:165px}
+ .hero .scene {height:100%;width:110%;object-fit:cover;object-position:64% center;mask-image:linear-gradient(90deg,transparent 28%,black 52%)}
+ .hero:after {display:none}
+ .invitation {padding-bottom:25px}
+ .invitation h1 {font-size:clamp(20px,4.85vw,35px);text-shadow:0 1px 4px #fff8}
+ .invitation p {display:none}
+ .invitation .primary {margin-top:14px;min-height:36px;font-size:13px;padding:0 12px;gap:6px}
+ .invitation .primary span:last-child {display:none}
+ #collection.grid {--size:clamp(11px,3.55vw,17px);padding-top:4em}
+ #hint {font-size:14px}
+}
+
+.open-hint {position:absolute;top:calc(50% + min(45.34vw,32dvh,274px) + 25px);color:white;font-weight:850;text-shadow:0 1px 4px #000}
+.dismiss {position:absolute;right:5%;top:5%;background:var(--paper)}
+.unfold .open-hint {visibility:hidden}
+.opening::backdrop {backdrop-filter:blur(2px);background:#10162299}
+
+.opening .heart {top:calc(50% - min(45.33vw,32dvh,273px) + 14px);right:calc(50% - min(34vw,24dvh,205px) + 14px);width:46px;height:46px;animation:show-like .2s .65s both}
+@keyframes show-like {from{opacity:0;scale:.6}}
+.unfold .heart {visibility:hidden}

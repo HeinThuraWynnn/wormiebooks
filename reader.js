@@ -419,17 +419,16 @@ function route() {
   paintShelf();
   if (returning) {
     if (returnFocus?.isConnected) returnFocus.focus({preventScroll:true});
-    else $(`#collection a[href="#read/${book.id}/cover"]`)?.focus({preventScroll:true});
+    else $(`[data-volume="${book.id}"] .binding, #collection a[href="#read/${book.id}/cover"]`)?.focus({preventScroll:true});
   } else if (activeShelf === 'books') $('#books').scrollIntoView();
   else window.scrollTo(0,0);
 }
 document.addEventListener('click', e => {
   const link = e.target.closest('a[href^="#read/"]');
-  if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+  if (!e.defaultPrevented && link && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
     e.preventDefault();
     history.pushState({fromShelf:true},'',link.hash);
     route();
   }
 });
 window.addEventListener('hashchange', route);
-route();

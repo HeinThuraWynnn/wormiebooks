@@ -11,8 +11,10 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="reader.css">
   <script defer src="library.js"></script>
-  <script defer src="app.js"></script>
-  <script defer src="reader.js"></script>
+  <script defer src="app.js?v=2"></script>
+  <script defer src="reader.js?v=2"></script>
+  <link rel="stylesheet" href="shelf.css">
+  <script defer src="shelf.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -61,11 +63,11 @@
       <div class="shelf-bar">
         <h2><img src="assets/books.svg" alt="" width="50" height="48"><span id="shelf-name"></span></h2>
         <div class="layout-switch">
-          <button data-layout="grid" data-icon="grid" data-label="grid"></button>
+          <button data-layout="grid" data-icon="books" data-label="grid"></button>
           <button data-layout="list" data-icon="list" data-label="list"></button>
         </div>
       </div>
-      <div id="collection"></div>
+      <p id="hint"></p><div id="collection"></div>
       <div class="empty" hidden>
         <span data-icon="heart"></span>
         <h3 data-text="noFavorites"></h3>

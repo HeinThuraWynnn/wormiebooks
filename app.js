@@ -51,7 +51,7 @@ const translations = {
   language: ['Language', 'ဘာသာစကား'],
   light: ['Light mode', 'နေ့ဘက်ပုံစံ'],
   dark: ['Dark mode', 'ညဘက်ပုံစံ'],
-  grid: ['Grid view', 'အကွက်လိုက်ကြည့်မယ်'],
+  grid: ['Bookshelf view', 'စာအုပ်စင်ပုံစံ'],
   list: ['List view', 'စာရင်းလိုက်ကြည့်မယ်'],
   preview: ['Preview', 'အမြည်း'],
   pages: ['pages', 'မျက်နှာ'],
@@ -178,8 +178,10 @@ function paintShelf() {
   $('#start span').textContent = readingLabel(current);
   $('#home').hidden = saved;
   $('#shelf-name').textContent = t(saved ? 'saved' : 'stories');
+  $('#hint').hidden = layout !== 'grid' || !books.length;
+  $('#hint').textContent = lang === 'my' ? 'စာအုပ်ကို ဆွဲထုတ်ပါ၊ ဒါမှမဟုတ် နှိပ်ပြီး ဖတ်ပါ။' : 'Pull a book off the shelf or tap to read.';
   $('#collection').className = layout;
-  $('#collection').innerHTML = books.map(card).join('');
+  $('#collection').innerHTML = books.map(layout === 'grid' ? spine : card).join('');
   $('.empty').hidden = !!books.length;
   $('.layout-switch').hidden = !books.length;
   $$('[data-layout]').forEach(el => el.setAttribute('aria-pressed', layout === el.dataset.layout));
@@ -241,6 +243,11 @@ document.addEventListener('click', e => {
   if (favorites.has(book.id)) favorites.delete(book.id);
   else favorites.add(book.id);
   save('favorites', [...favorites]);
+  if (button.closest('.opening')) {
+    button.outerHTML = heartButton(book);
+    $('.opening .heart').focus({preventScroll:true});
+    return;
+  }
   if (button.closest('#reader')) button.outerHTML = heartButton(book);
   paintShelf();
   const parent = $('#reader').hidden ? '#collection' : '#reader';
