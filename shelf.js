@@ -8,7 +8,7 @@ function spine(book) {
       <strong lang="en">${html(title)}</strong>
       <img draggable="false" src="${art(book,'shelf')}" alt="">
       ${book.preview ? '<small>'+t('preview')+'</small>' : ''}
-    </a>${heartButton(book)}</article>`;
+    </a></article>`;
 }
 
 let pull, opening;

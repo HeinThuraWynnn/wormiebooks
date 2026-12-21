@@ -11,7 +11,7 @@
 #collection.grid {
   --size:clamp(11px,1.25vw,18px);
   position:relative;display:flex;justify-content:center;align-items:flex-end;
-  padding:3.7em 0 0;gap:.26em;font-size:var(--size);isolation:isolate;
+  padding:2em 0 0;gap:.26em;font-size:var(--size);isolation:isolate;
   margin:0 auto 2em;max-width:46em;
   background:radial-gradient(ellipse 48% 54% at 50% 100%,#94724625,transparent);
 }
@@ -46,7 +46,6 @@
 .binding .number,.binding small {color:#ffe0a6;font-size:.76em;font-weight:900}
 .binding strong {writing-mode:vertical-rl;font:750 1.42em/1.12 var(--heading);text-align:center;text-wrap:balance;letter-spacing:-.02em;flex:1;margin:.35em 0}
 .binding img {width:2.8em;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid #ffe5a5;pointer-events:none}
-.volume .heart {top:-2.95em;left:50%;translate:-50%;width:2.25em;height:2.25em;font-size:1em}
 .binding.dragging {transition:none;cursor:grabbing}
 @media(hover:hover){.binding:hover:not(.dragging){transform:translateY(-.8em) scale(1.035)}}
 .opening[open] {position:fixed;inset:0;width:100%;height:100%;max-height:none;max-width:none;margin:0;display:grid;place-items:center;background:none;border:0;overflow:hidden;perspective:1400px;cursor:pointer}
@@ -66,7 +65,7 @@
  .invitation p {display:none}
  .invitation .primary {margin-top:14px;min-height:36px;font-size:13px;padding:0 12px;gap:6px}
  .invitation .primary span:last-child {display:none}
- #collection.grid {--size:clamp(11px,3.55vw,17px);padding-top:4em}
+ #collection.grid {--size:clamp(11px,3.55vw,17px);padding-top:2em}
  #hint {font-size:14px}
 }
 
