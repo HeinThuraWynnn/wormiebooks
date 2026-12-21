@@ -8,7 +8,7 @@
   <meta name="description" content="Read illustrated stories with Wormie, Farshae and Pip. A little collection of English picture books for ages 3 to 7, by Thomaz.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/fonts/fraunces.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="reader.css">
   <script defer src="library.js?v=4"></script>
   <script defer src="app.js?v=4"></script>
@@ -20,7 +20,14 @@
   <header class="topbar">
     <div class="wrap">
       <a class="brand" href="#home" aria-label="Wormie home">
-        <span class="mascot"><img src="assets/wormie.webp" alt="" width="320" height="180"></span>Wormie
+        <span class="mascot"><svg viewBox="0 0 320 180" width="320" height="180" aria-hidden="true">
+          <defs>
+            <clipPath id="wormie-outline">
+              <path d="M140 44 Q139 36 134 31 C126 40 116 29 125 24 Q137 19 144 41 Q155 39 166 42 C170 25 184 17 188 26 C190 33 182 37 176 31 Q171 35 170 43 Q187 50 192 75 Q196 71 196 79 L193 78 Q191 99 175 107 L175 116 C193 100 217 112 221 136 Q224 138 229 134 C242 129 243 151 229 154 Q220 157 208 153 L205 156 L193 158 L193 164 L187 160 L181 164 L180 158 L164 162 Q152 176 136 162 L98 157 L83 135 Q85 126 90 126 L93 117 L96 116 L98 112 L100 112 L102 108 Q115 111 129 119 L136 115 L138 110 Q128 106 122 97 Q108 83 121 69 Q125 51 140 44Z"/>
+            </clipPath>
+          </defs>
+          <image href="assets/wormie.webp" width="320" height="180" clip-path="url(#wormie-outline)"/>
+        </svg></span>Wormie
       </a>
       <nav id="navigation" aria-label="Main">
         <a href="#home" data-icon="home"><span data-text="home"></span></a>
