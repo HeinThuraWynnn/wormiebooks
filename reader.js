@@ -343,10 +343,23 @@ function notice(text) {
 }
 const voice = $('#read-aloud');
 voice.hidden = !('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window);
-function stopVoice() {
+let startTimer, previousAudioType;
+function preferredVoice() {
+  const rank = v => (/premium/i.test(v.name) ? 40 : /enhanced|natural/i.test(v.name) ? 30 : 0)
+    + (/^en[-_]US$/i.test(v.lang) ? 4 : 0) + (v.default ? 2 : 0);
+  return speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang) && v.localService)
+    .sort((a,b) => rank(b) - rank(a))[0];
+}
+if (!voice.hidden) speechSynthesis.getVoices();
+function stopVoice(cancel = true) {
+  clearTimeout(startTimer);
   if (speaking) {
     speaking = null;
-    speechSynthesis.cancel();
+    if (cancel) speechSynthesis.cancel();
+    if (previousAudioType != null) {
+      try { navigator.audioSession.type = previousAudioType; } catch {}
+      previousAudioType = null;
+    }
   }
   voice.innerHTML = icon('audio');
   label(voice,t('listen'));
@@ -356,17 +369,37 @@ voice.onclick = () => {
   if (speaking) { stopVoice(); return; }
   const text = page === 'cover' ? book.title + '. ' + book.intro.en :
     (spread.querySelector('.story-card-inner,.doc-card-portrait')?.innerText || '');
-  const utterance = new SpeechSynthesisUtterance(text);
+  if (!text.trim()) return notice(t('unavailable'));
+  // Printed line breaks can split a sentence. Let punctuation set the pauses.
+  const utterance = new SpeechSynthesisUtterance(text.trim().replace(/\s+/g, ' '));
   speaking = utterance;
-  utterance.rate = .89;
-  utterance.lang = 'en-US';
-  utterance.onend = () => { if (speaking === utterance) stopVoice(); };
-  utterance.onerror = () => {
+  const selected = preferredVoice();
+  if (selected) utterance.voice = selected;
+  utterance.lang = selected?.lang || 'en-US';
+  utterance.rate = .94;
+  utterance.volume = 1;
+  const failed = () => {
     if (speaking === utterance) { stopVoice(); notice(t('unavailable')); }
   };
+  utterance.onstart = () => { if (speaking === utterance) clearTimeout(startTimer); };
+  utterance.onend = () => { if (speaking === utterance) stopVoice(false); };
+  utterance.onerror = failed;
   voice.innerHTML = icon('stop');
   label(voice,t('stop'));
-  speechSynthesis.speak(utterance);
+  // Keep playback inside the tap, including when Safari resumes from background.
+  try {
+    if (navigator.audioSession) {
+      previousAudioType = navigator.audioSession.type;
+      navigator.audioSession.type = 'playback';
+    }
+  } catch {}
+  startTimer = setTimeout(() => {
+    if (!speechSynthesis.speaking) failed();
+  }, 5000);
+  try {
+    if (speechSynthesis.paused) speechSynthesis.resume();
+    speechSynthesis.speak(utterance);
+  } catch { failed(); }
 };
 window.addEventListener('pagehide', stopVoice);
 

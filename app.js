@@ -70,7 +70,7 @@ const translations = {
   back: ['Back to books', 'စာအုပ်စင်ကို ပြန်သွားမယ်'],
   listen: ['Read this page aloud', 'ဒီစာမျက်နှာကို ဖတ်ပြမယ်'],
   stop: ['Stop reading aloud', 'အသံရပ်မယ်'],
-  unavailable: ['No English voice is available on this device.', 'ဒီစက်မှာ အင်္ဂလိပ်အသံ မရနိုင်ပါ။'],
+  unavailable: ['Couldn’t start reading. Check your English voice and tap again.', 'အသံမဖွင့်နိုင်ပါ။ စက်ထဲက အင်္ဂလိပ်အသံကို စစ်ပြီး ထပ်နှိပ်ကြည့်ပါ။'],
   textSize: ['Text size', 'စာလုံးအရွယ်'],
   bigger: ['Larger text', 'စာလုံးချဲ့မယ်'],
   smaller: ['Smaller text', 'စာလုံးချုံ့မယ်'],
