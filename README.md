@@ -8,7 +8,7 @@
 
 ## Product scope
 
-Wormie brings four books and 80 illustrated scenes into a single reading experience. Families can browse a visual bookshelf or use the list view, share a link to a scene, and resume reading in the same browser. The interface supports English and Burmese. The stories are written in English.
+Wormie brings seven books and 140 illustrated scenes into a single reading experience. Families can browse a visual bookshelf or use the list view, share a link to a scene, and resume reading in the same browser. The interface supports English and Burmese. The stories are written in English.
 
 | Book | Edition |
 | --- | --- |
@@ -16,6 +16,9 @@ Wormie brings four books and 80 illustrated scenes into a single reading experie
 | [Wormie and the Secret City of Nuts](https://wormiebooks.wynnsolutionsmyanmar.com/#read/02/cover) | Full |
 | [Wormie and the Littlest Bell](https://wormiebooks.wynnsolutionsmyanmar.com/#read/03/cover) | Preview |
 | [Wormie and the Christmas Squeeze](https://wormiebooks.wynnsolutionsmyanmar.com/#read/04/cover) | Full edition (20 story pages) |
+| [Wormie and the Wheels in the Wheat](https://wormiebooks.wynnsolutionsmyanmar.com/#read/05/cover) | Full edition (20 story pages) |
+| [Wormie and the Little Blue Globe](https://wormiebooks.wynnsolutionsmyanmar.com/#read/06/cover) | Full edition (20 story pages) |
+| [Wormie and the Garden That Buzzed](https://wormiebooks.wynnsolutionsmyanmar.com/#read/07/cover) | Full edition (20 story pages) |
 
 ## Architecture
 
@@ -54,13 +57,13 @@ flowchart LR
     Link["Shared link"] --> Route
     Route --> Reader["Page viewer"]
     Art["WebP illustrations"] --> Reader
-    Reader -->|Read aloud| Voice["Web Speech API"]
+    Reader -->|Read aloud| Voice["Pre-generated WebM / Opus"]
     Reader <-->|Reading position and text size| Store["localStorage"]
     App <-->|Favorites, language and theme| Store
 ```
 
 - **Share a scene.** A link such as [Book 01, scene 5](https://wormiebooks.wynnsolutionsmyanmar.com/#read/01/5) opens through the same HTML entry point as the shelf. The browser resolves the URL fragment, so the host needs no per-page routes.
-- **Read at your own pace.** Touch gestures, page corners and arrow keys control page turns. Reduced motion settings let readers skip animations. Read-aloud uses the device’s available English voices.
+- **Read at your own pace.** Touch gestures, page corners and arrow keys control page turns. Reduced motion settings let readers skip animations. Read-aloud plays a pre-generated English WebM / Opus clip for the current page.
 - **Resume without an account.** Progress and preferences stay in the current browser. Clearing site data removes them, and they do not sync across devices.
 
 ## Engineering decisions
@@ -70,7 +73,7 @@ flowchart LR
 | Build the website and ebook editions from the same manuscripts | Editorial changes enter through one source. Every content release requires a rebuild and verification of the formats being published. |
 | Serve static HTML, CSS, JavaScript and WebP on GitHub Pages | Production has no application server or database to operate. The release consists of a reviewed set of generated files. |
 | Store reader state in `localStorage` | Progress, favorites and preferences require no account. State is scoped to the current browser and origin and can be lost when site data is cleared. |
-| Use the Web Speech API for read-aloud | Narration depends on browser support and the availability of a local English voice. |
+| Generate narration with Kokoro before publishing | The reader requests only the current page’s WebM / Opus file when the speaker button is pressed. |
 | Use URL fragments for scene links | The browser resolves links through the shared HTML entry point. The static host needs no per-scene routing. |
 
 ## Source workspace and deployment
@@ -88,7 +91,7 @@ The authoring workspace contains the sources and build tooling. The GitHub Pages
 
 ## Build and preview
 
-Run these commands from the authoring workspace with Python 3.9+, Google Chrome and Calibre installed. The Python dependencies are listed in `requirements.txt`. Calibre’s `ebook-convert` must be discoverable or supplied through `EBOOK_CONVERT`.
+Run these commands from the authoring workspace with Python 3.9+, Google Chrome and Calibre installed. The Python dependencies are listed in `requirements.txt`. Calibre’s `ebook-convert` must be discoverable or supplied through `EBOOK_CONVERT`. Narration generation needs Node.js 20+ and downloads the Kokoro model on its first run. Generated clips are reused from `dist/narration/` when their source text is unchanged.
 
 ```sh
 python3 -m pip install -r requirements.txt
@@ -96,6 +99,8 @@ python3 -m unittest
 python3 wormie.py check
 python3 wormie.py build
 python3 wormie.py verify
+npm ci --prefix narration
+python3 narration.py
 python3 website.py
 python3 check_web.py
 python3 -m http.server 8765 --bind 127.0.0.1 --directory dist/web
